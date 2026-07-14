@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diretrizes & Leis - Imperio Oste RP</title>
+    
+    <style>
+        /* Importando fontes clássicas estilo Western */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Sarabun:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0c0806;
+            color: #ebdcb9;
+            font-family: 'Sarabun', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            
+            /* MELHORIA DO FUNDO: 
+               Deixamos o topo bem translúcido (0.25) para a luz do pôr do sol e o cervo aparecerem, 
+               e escurecemos suavemente no meio (0.75) e final (0.95) para garantir a leitura dos textos. */
+            background-image: linear-gradient(
+                180deg, 
+                rgba(12, 8, 6, 0.25) 0%, 
+                rgba(12, 8, 6, 0.75) 45%, 
+                rgba(12, 8, 6, 0.95) 100%
+            ), url('721956f30dee2f6c2d87307f69ea724d.jpg');
+            background-size: cover;
+            background-position: center top; /* Garante que o sol e o cervo fiquem perfeitamente centralizados no topo */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Efeito parallax premium ao rolar */
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        /* Cabeçalho Premium Translúcido */
+        header {
+            padding: 90px 20px 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.25); /* Linha dourada fina e sofisticada */
+            background: linear-gradient(180deg, rgba(12, 8, 6, 0.1) 0%, rgba(12, 8, 6, 0.5) 100%);
+            backdrop-filter: blur(3px); /* Desfoque de vidro super sutil */
+            -webkit-backdrop-filter: blur(3px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-decor {
+            width: 80px;
+            height: 4px;
+            background: #d4af37;
+            margin: 15px auto;
+            position: relative;
+        }
+
+        .header-decor::before, .header-decor::after {
+            content: '♦';
+            color: #d4af37;
+            position: absolute;
+            top: -7px;
+            font-size: 14px;
+        }
+        .header-decor::before { left: -15px; }
+        .header-decor::after { right: -15px; }
+
+        .header-tag {
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 46px;
+            color: #ffffff;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0px 4px 12px rgba(0, 0, 0, 0.9), 0px 0px 20px rgba(0, 0, 0, 0.4);
+            margin: 10px 0;
+        }
+
+        header p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #ebdcb9;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Pesquisa e Filtros integrados ao fundo */
+        .search-panel {
+            background: rgba(20, 14, 10, 0.85);
+            border: 1px solid rgba(90, 69, 52, 0.6);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7), inset 0 0 15px rgba(0,0,0,0.5);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 35px;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(8, 6, 5, 0.9);
+            border: 1px solid #5a4534;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: rgba(28, 21, 17, 0.9);
+            border: 1px solid #5a4534;
+            color: #a49683;
+            padding: 10px 16px;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: #d4af37;
+            color: #000000;
+            background: #d4af37;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Grid de Regras em estilo de Carta Antiga */
+        .rules-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .rule-card {
+            background-color: #f6ebd4;
+            background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: #1e1713;
+            border-radius: 5px;
+            padding: 25px;
+            border-left: 8px solid #8a1a1a;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            transition: transform 0.2s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .rule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px double rgba(138, 26, 26, 0.2);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .rule-category-tag {
+            font-family: 'Cinzel', serif;
+            color: #8a1a1a;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .rule-id {
+            font-size: 12px;
+            color: #725a4a;
+            font-weight: bold;
+        }
+
+        .rule-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #1c1410;
+            font-weight: 700;
+        }
+
+        .rule-description {
+            font-size: 15px;
+            color: #382e27;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .punishment-list {
+            list-style: none;
+            margin: 15px 0;
+            padding-left: 10px;
+        }
+
+        .punishment-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #8a1a1a;
+        }
+
+        .punishment-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+        }
+
+        /* ================= SEÇÃO DE EQUIPE ================= */
+        .staff-section {
+            margin-top: 50px;
+            background: rgba(20, 14, 10, 0.9);
+            border: 1px solid rgba(90, 69, 52, 0.5);
+            border-radius: 6px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .staff-title {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #423225;
+            padding-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* Cartaz Wanted Fixo */
+        .staff-card {
+            background: #ebdcb9;
+            border: 6px double #3a281a;
+            color: #2d1f14;
+            padding: 24px 15px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            user-select: none;
+        }
+
+        .staff-wanted-text {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 900;
+            color: #8a1a1a;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        /* Foto do Staff Trancada */
+        .staff-avatar {
+            width: 90px;
+            height: 90px;
+            background-color: #2d1f14;
+            border-radius: 50%;
+            margin: 15px auto;
+            border: 3px solid #8a1a1a;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+
+        .staff-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            border-bottom: 1px dashed rgba(45, 31, 20, 0.4);
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+            color: #1c1410;
+        }
+
+        .staff-role {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #534032;
+        }
+
+        footer {
+            background: #080605;
+            text-align: center;
+            padding: 30px;
+            color: #726252;
+            font-size: 12px;
+            margin-top: 60px;
+            border-top: 1px solid #241a13;
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <header>
+        <span class="header-tag">Diretrizes Governamentais</span>
+        <h1>Constituição do Servidor</h1>
+        <div class="header-decor"></div>
+        <p>Abaixo encontram-se as normas de conduta, leis locais e punições do Velho Oeste.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Barra de pesquisa e Filtros -->
+        <div class="search-panel">
+            <div class="search-box">
+                <input type="text" id="ruleSearch" placeholder="Busque por palavras-chave (ex: RDM, Exploit, Fear)...">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" id="btn-all">Todas</button>
+                <button class="filter-btn" id="btn-geral">Gerais</button>
+                <button class="filter-btn" id="btn-rp">Roleplay</button>
+                <button class="filter-btn" id="btn-combate">Combate & Assaltos</button>
+                <button class="filter-btn" id="btn-leis">Leis & Economia</button>
+                <button class="filter-btn" id="btn-comunicacao">Comunicação</button>
+                <button class="filter-btn" id="btn-punicoes">Punições</button>
+            </div>
+        </div>
+
+        <!-- LISTA DE REGRAS COMPLETA -->
+        <div class="rules-grid" id="rulesContainer">
+            
+            <!-- CATEGORIA: REGRAS GERAIS -->
+            <article class="rule-card" data-cat="geral">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras Gerais</span>
+                    <span class="rule-id">#1</span>
+                </div>
+                <h3 class="rule-title">Respeito Mútuo</h3>
+                <p class="rule-description">Respeite todos os jogadores e membros da equipe.</p>
+            </article>
+
+            <article class="rule-card" data-cat="geral">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras Gerais</span>
+                    <span class="rule-id">#2</span>
+                </div>
+                <h3 class="rule-title">Preconceito e Assédio</h3>
+                <p class="rule-description">É proibido qualquer tipo de preconceito, discriminação ou assédio.</p>
+            </article>
+
+            <article class="rule-card" data-cat="geral">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras Gerais</span>
+                    <span class="rule-id">#3</span>
+                </div>
+                <h3 class="rule-title">Trapaças e Exploits</h3>
+                <p class="rule-description">Não utilize programas, trapaças, bugs ou exploits para obter vantagens.</p>
+            </article>
+
+            <article class="rule-card" data-cat="geral">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras Gerais</span>
+                    <span class="rule-id">#4</span>
+                </div>
+                <h3 class="rule-title">Contas Alternativas</h3>
+                <p class="rule-description">O uso de contas alternativas para benefício próprio é proibido.</p>
+            </article>
+
+            <article class="rule-card" data-cat="geral">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras Gerais</span>
+                    <span class="rule-id">#5</span>
+                </div>
+                <h3 class="rule-title">Denúncias Falsas</h3>
+                <p class="rule-description">Qualquer denúncia falsa poderá resultar em punição.</p>
+            </article>
+
+            <!-- CATEGORIA: REGRAS DE ROLEPLAY -->
+            <article class="rule-card" data-cat="rp">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras de Roleplay</span>
+                    <span class="rule-id">#1</span>
+                </div>
+                <h3 class="rule-title">Valorização da Vida (Fear RP)</h3>
+                <p class="rule-description">Valorize a vida do seu personagem (Fear RP).</p>
+            </article>
+
+            <article class="rule-card" data-cat="rp">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras de Roleplay</span>
+                    <span class="rule-id">#2</span>
+                </div>
+                <h3 class="rule-title">Manter o RP</h3>
+                <p class="rule-description">Mantenha o RP em todas as situações.</p>
+            </article>
+
+            <article class="rule-card" data-cat="rp">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras de Roleplay</span>
+                    <span class="rule-id">#3</span>
+                </div>
+                <h3 class="rule-title">Metagaming</h3>
+                <p class="rule-description">É proibido misturar informações de fora do jogo com o RP (Metagaming).</p>
+            </article>
+
+            <article class="rule-card" data-cat="rp">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras de Roleplay</span>
+                    <span class="rule-id">#4</span>
+                </div>
+                <h3 class="rule-title">Powergaming</h3>
+                <p class="rule-description">É proibido forçar ações sem dar oportunidade de reação ao outro jogador (Powergaming).</p>
+            </article>
+
+            <article class="rule-card" data-cat="rp">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras de Roleplay</span>
+                    <span class="rule-id">#5</span>
+                </div>
+                <h3 class="rule-title">História Coerente</h3>
+                <p class="rule-description">Todo personagem deve possuir uma história coerente.</p>
+            </article>
+
+            <!-- CATEGORIA: COMBATE E ASSALTOS -->
+            <article class="rule-card" data-cat="combate">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras de Combate</span>
+                    <span class="rule-id">#1</span>
+                </div>
+                <h3 class="rule-title">Motivo para Confronto</h3>
+                <p class="rule-description">Antes de iniciar um confronto, deve existir motivo RP.</p>
+            </article>
+
+            <article class="rule-card" data-cat="combate">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Regras de Combate</span>
+                    <span class="rule-id">#2</span>
+                </div>
+                <h3 class="rule-title">RDM (Random Deathmatch)</h3>
+                <p class="rule-description">É proibido matar jogadores sem motivo (RDM).</p>
+            </article>
+
+            <!-- CATEGORIA: LEIS E ECONOMIA -->
+            <article class="rule-card" data-cat="leis">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Leis & Criminosos</span>
+                    <span class="rule-id">#1</span>
+                </div>
+                <h3 class="rule-title">Atuação das Autoridades</h3>
+                <p class="rule-description">Xerifes e delegados devem agir de forma justa e imparcial.</p>
+            </article>
+
+            <!-- CATEGORIA: COMUNICAÇÃO -->
+            <article class="rule-card" data-cat="comunicacao">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Comunicação</span>
+                    <span class="rule-id">#1</span>
+                </div>
+                <h3 class="rule-title">Discussões OOC</h3>
+                <p class="rule-description">Evite discussões fora do RP durante ações em andamento.</p>
+            </article>
+
+            <!-- CATEGORIA: PUNIÇÕES -->
+            <article class="rule-card" data-cat="punicoes">
+                <div class="rule-header">
+                    <span class="rule-category-tag">Punições</span>
+                    <span class="rule-id">#Diretriz</span>
+                </div>
+                <h3 class="rule-title">Gradação de Infrações</h3>
+                <p class="rule-description">A punição será aplicada conforme a gravidade da infração:</p>
+                <ul class="punishment-list">
+                    <li>Advertência Verbal</li>
+                    <li>Advertência Escrita</li>
+                    <li>Prisão Administrativa</li>
+                    <li>Suspensão Temporária</li>
+                    <li>Banimento Permanente</li>
+                </ul>
+            </article>
+
+        </div>
+
+        <!-- ================= SEÇÃO DE EQUIPE ================= -->
+        <section class="staff-section">
+            <h2 class="staff-title">Autoridades Administrativas</h2>
+            
+            <div class="staff-grid">
+                <!-- Membro 1: Karim (Desenvolvedor) -->
+                <div class="staff-card">
+                    <div class="staff-wanted-text">EQUIPE</div>
+                    <img class="staff-avatar" src="https://i.postimg.cc/hPjhXLvD/349dc006dc1881196d0123358232124f.gif" alt="Avatar Ryan">
+                    <h3 class="staff-name">Karim</h3>
+                    <span class="staff-role">Desenvolvedor</span>
+                </div>
+
+                <!-- Membro 2: Tio GG (Fhouder 01) -->
+                <div class="staff-card">
+                    <div class="staff-wanted-text">EQUIPE</div>
+                    <img class="staff-avatar" src="https://i.postimg.cc/5tFsbQLL/Gemini-Generated-Image-wdfluawdfluawdfl.png" alt="Avatar Arthur">
+                    <h3 class="staff-name">Tio GG</h3>
+                    <span class="staff-role">Fhouder 01</span>
+                </div>
+
+                <!-- Membro 3: UkeyS (Sócio) -->
+                <div class="staff-card">
+                    <div class="staff-wanted-text">SÓCIO</div>
+                    <img class="staff-avatar" src="https://i.postimg.cc/5tFsbQLL/Gemini-Generated-Image-wdfluawdfluawdfl.png" alt="Avatar Sadie">
+                    <h3 class="staff-name">UkeyS</h3>
+                    <span class="staff-role">Fhouder</span>
+                </div>
+
+                <!-- Membro 4: Dannyelson (Sócio) -->
+                <div class="staff-card">
+                    <div class="staff-wanted-text">SÓCIO</div>
+                    <img class="staff-avatar" src="https://i.postimg.cc/5tFsbQLL/Gemini-Generated-Image-wdfluawdfluawdfl.png" alt="Avatar Novo Integrante">
+                    <h3 class="staff-name">Dannyelson</h3>
+                    <span class="staff-role">Fhouder</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DIRETRIZES INTERNAS DA STAFF ================= -->
+        <section class="staff-section" style="margin-top: 30px;">
+            <h2 class="staff-title" style="color: #a49683; border-bottom-color: #32251a;">Conduta & Deveres da Staff</h2>
+            <div style="font-size: 15px; color: #ebdcb9; text-align: justify; display: flex; flex-direction: column; gap: 15px;">
+                <p>Nossa equipe administrativa atua sob diretrizes rigorosas para assegurar um ambiente imparcial, divertido e seguro a todos. Conheça as responsabilidades fundamentais de nossas autoridades:</p>
+                
+                <ul class="punishment-list" style="margin: 5px 0;">
+                    <li style="color: #ebdcb9; font-weight: normal;"><strong style="color: #d4af37;">Imparcialidade Absoluta:</strong> Nenhum administrador possui privilégios em ações in-game ou pode favorecer grupos e facções.</li>
+                    <li style="color: #ebdcb9; font-weight: normal;"><strong style="color: #d4af37;">Suporte Educativo:</strong> O foco principal da equipe é orientar os novos colonos, esclarecer dúvidas e mediar conflitos de forma pacífica.</li>
+                    <li style="color: #ebdcb9; font-weight: normal;"><strong style="color: #d4af37;">Aplicação Justa:</strong> Punições são aplicadas com base em provas concretas, seguindo a gradação das regras sem qualquer distinção pessoal.</li>
+                    <li style="color: #ebdcb9; font-weight: normal;"><strong style="color: #d4af37;">Transparência:</strong> Todo cidadão tem o direito de entender os motivos de sua advertência e de solicitar uma revisão amigável com instâncias superiores da equipe.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>© 2026 Todos direitos reservados a Imperio Oeste Roleplay. Honre as leis da fronteira, respeite os outros colonos e viva a verdadeira lenda do Velho Oeste.</p>
+    </footer>
+
+    <script>
+        // Sistema de Busca e Filtro (Mantido para as Regras)
+        var searchInput = document.getElementById('ruleSearch');
+        var buttons = {
+            all: document.getElementById('btn-all'),
+            geral: document.getElementById('btn-geral'),
+            rp: document.getElementById('btn-rp'),
+            combate: document.getElementById('btn-combate'),
+            leis: document.getElementById('btn-leis'),
+            comunicacao: document.getElementById('btn-comunicacao'),
+            punicoes: document.getElementById('btn-punicoes')
+        };
+        
+        var rulesContainer = document.getElementById('rulesContainer');
+        var currentFilter = 'all';
+
+        function filterRules() {
+            var text = searchInput.value.toLowerCase();
+            var cards = rulesContainer.getElementsByClassName('rule-card');
+
+            for (var i = 0; i < cards.length; i++) {
+                var card = cards[i];
+                var cat = card.getAttribute('data-cat');
+                var title = card.querySelector('.rule-title').innerText.toLowerCase();
+                var desc = card.querySelector('.rule-description').innerText.toLowerCase();
+                
+                var matchesCategory = (currentFilter === 'all' || cat === currentFilter);
+                var matchesSearch = (!text || title.includes(text) || desc.includes(text));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        }
+
+        function setActiveButton(activeKey) {
+            for (var key in buttons) {
+                if (buttons[key]) {
+                    buttons[key].classList.remove('active');
+                }
+            }
+            if (buttons[activeKey]) {
+                buttons[activeKey].classList.add('active');
+            }
+        }
+
+        Object.keys(buttons).forEach(function(key) {
+            if (buttons[key]) {
+                buttons[key].addEventListener('click', function() {
+                    currentFilter = key;
+                    setActiveButton(key);
+                    filterRules();
+                });
+            }
+        });
+
+        searchInput.addEventListener('input', filterRules);
+
+        // Efeito sutil de poeira suspensa
+        var canvas = document.getElementById('particles-canvas');
+        if (canvas) {
+            var ctx = canvas.getContext('2d');
+            var w = canvas.width = window.innerWidth;
+            var h = canvas.height = window.innerHeight;
+
+            var particles = [];
+            for (var i = 0; i < 35; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    size: Math.random() * 2 + 0.5,
+                    speedY: Math.random() * 0.4 + 0.1,
+                    speedX: (Math.random() - 0.5) * 0.2
+                });
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = 'rgba(212, 175, 55, 0.4)';
+                for (var j = 0; j < particles.length; j++) {
+                    var p = particles[j];
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < 0) {
+                        p.y = h;
+                        p.x = Math.random() * w;
+                    }
+                }
+                requestAnimationFrame(loop);
+            }
+
+            window.addEventListener('resize', function() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            loop();
+        }
+    </script>
+</body>
+</html>
